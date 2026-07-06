@@ -1,0 +1,9 @@
+# Additive profile for one-shot DB migration runs (used as "prod,migrate" /
+# "local,migrate"). Runs Liquibase + validates entities against the migrated
+# schema, then MigrationExitRunner exits so the container is short-lived.
+spring:
+  liquibase:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
